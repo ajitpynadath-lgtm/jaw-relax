@@ -1,0 +1,93 @@
+package com.javaris.jawrelax;
+
+import android.Manifest;
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+
+public class MainActivity extends Activity {
+    private WebView web;
+    private boolean pageReady = false;
+    private boolean openCheckWhenReady = false;
+
+    @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
+    @Override
+    protected void onCreate(Bundle saved) {
+        super.onCreate(saved);
+        getWindow().setStatusBarColor(0xFF1F4FD1);
+
+        web = new WebView(this);
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        web.addJavascriptInterface(new Bridge(), "Android");
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView v, String url) {
+                pageReady = true;
+                if (openCheckWhenReady) openCheck();
+            }
+        });
+        setContentView(web);
+
+        openCheckWhenReady = getIntent().getBooleanExtra("check", false);
+        web.loadUrl("file:///android_asset/index.html");
+
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
+        }
+        Scheduler.ensureChannel(this);
+        Scheduler.scheduleAll(this);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (intent.getBooleanExtra("check", false)) {
+            if (pageReady) openCheck(); else openCheckWhenReady = true;
+        }
+    }
+
+    private void openCheck() {
+        openCheckWhenReady = false;
+        web.evaluateJavascript("window.openCheck&&window.openCheck()", null);
+    }
+
+    @Override
+    public void onBackPressed() {
+        web.evaluateJavascript(
+                "(function(){var w=document.getElementById('wz');if(w&&w.classList.contains('on')){w.classList.remove('on');document.body.style.overflow='';return 1}return 0})()",
+                r -> { if (!"1".equals(r)) MainActivity.super.onBackPressed(); });
+    }
+
+    /** Lets the page read and change the reminder settings. */
+    class Bridge {
+        @JavascriptInterface public int getInterval() { return Scheduler.interval(MainActivity.this); }
+        @JavascriptInterface public int getStart() { return Scheduler.startHour(MainActivity.this); }
+        @JavascriptInterface public int getEnd() { return Scheduler.endHour(MainActivity.this); }
+        @JavascriptInterface public boolean getNight() { return Scheduler.night(MainActivity.this); }
+
+        @JavascriptInterface
+        public void save(int interval, int start, int end, boolean night) {
+            if (start < 0 || start > 23 || end < 0 || end > 23 || end <= start) return;
+            Scheduler.prefs(MainActivity.this).edit()
+                    .putInt("interval", Math.max(0, interval))
+                    .putInt("start", start).putInt("end", end)
+                    .putBoolean("night", night).apply();
+            Scheduler.scheduleAll(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void test() { ReminderReceiver.show(MainActivity.this, Scheduler.TYPE_CHECK); }
+    }
+}

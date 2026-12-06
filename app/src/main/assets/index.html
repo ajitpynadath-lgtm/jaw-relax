@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jaw Relax Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@600;700&family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm coach, kind, simple Malayalam
+   IDEA: a pocket habit card a dentist hands you
+   PICTURE: big check-in ring with mouth diagram (lips closed, teeth apart, tongue up)
+   COLOUR+TYPE: cobalt field, white, coral accent; Baloo Chettan 2 + Noto Sans Malayalam
+   LAYOUT: tool first, then exercises, habits, week log */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#0d1526);--card:light-dark(#fff,#16213a);--ink:light-dark(#13233a,#e9eefb);--mut:light-dark(#5a6a82,#9fb0cc);--co:#1f4fd1;--co2:light-dark(#e3eafc,#1d2c52);--ac:#ff6b57;--line:light-dark(#dde4ef,#26355a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Malayalam",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Chettan 2","Noto Sans Malayalam",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:auto}
+.lede{color:var(--mut);margin:0 0 18px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:0}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--co);color:#fff}
+.hero h1{font-size:clamp(32px,6vw,48px)}
+.hero .sub{opacity:.88;margin:6px 0 22px;max-width:60ch}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.ring{background:rgba(255,255,255,.1);border-radius:28px;padding:22px;text-align:center}
+.ring svg{width:100%;max-width:300px;height:auto}
+.q{font-family:"Baloo Chettan 2";font-size:24px;margin:8px 0 14px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ok{background:#fff;color:var(--co);font-weight:600;padding:0 20px}
+.bad{background:var(--ac);color:#fff;font-weight:600;padding:0 20px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.stat{background:rgba(255,255,255,.12);border-radius:14px;padding:10px}
+.stat b{display:block;font-size:30px;font-family:"Baloo Chettan 2";line-height:1}
+.stat span{font-size:13px;opacity:.85}
+.rule{background:rgba(255,255,255,.1);border-radius:18px;padding:16px 18px}
+.rule ol{margin:6px 0 0;padding-left:22px}.rule li{margin:4px 0}
+.start{width:100%;background:var(--ac);color:#fff;font-weight:700;font-size:18px;min-height:56px;margin:8px 0 4px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.msg{min-height:26px;margin-top:10px;font-weight:600}
+.timer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;font-size:14px}
+.timer select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:0;padding:0 10px}
+.tbtn{background:rgba(255,255,255,.18);color:#fff;padding:0 14px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}}
+</style>
+<section class="band hero">
+ <div class="wrap hgrid">
+  <div>
+   <h1>പല്ല് ഞെരിക്കൽ നിർത്താം</h1>
+   <p class="sub">ഓരോ റിമൈൻഡർ വരുമ്പോഴും ഇവിടെ വന്ന് താടി ചെക്ക് ചെയ്യുക. പകൽ സമയത്തെ ഞെരിക്കൽ കൂടുതലും നമ്മൾ അറിയാതെ ചെയ്യുന്ന ഒരു ശീലമാണ്. അത് ശ്രദ്ധിച്ചു തുടങ്ങുന്നതാണ് ആദ്യത്തെ പടി.</p>
+   <div class="rule">
+    <b>ശരിയായ താടി പൊസിഷൻ</b>
+    <ol>
+     <li>ചുണ്ടുകൾ തമ്മിൽ ചേർന്നിരിക്കട്ടെ</li>
+     <li>പല്ലുകൾ തമ്മിൽ തൊടാതെ അൽപം അകന്നിരിക്കട്ടെ</li>
+     <li>നാക്കിന്റെ അറ്റം മുകളിലെ പല്ലിന് പിന്നിൽ, അണ്ണാക്കിൽ മെല്ലെ</li>
+     <li>തോളുകൾ താഴ്ത്തി, ഒരു നീണ്ട ശ്വാസം</li>
+    </ol>
+   </div>
+   <div class="timer">
+    <label for="iv">ആപ്പ് തുറന്നിരിക്കുമ്പോൾ ഓർമ്മിപ്പിക്കാൻ:</label>
+    <select id="iv"><option value="0">ഓഫ്</option><option value="15">15 മിനിറ്റ്</option><option value="30">30 മിനിറ്റ്</option><option value="60">1 മണിക്കൂർ</option></select>
+    <span id="next"></span>
+   </div>
+  </div>
+  <div class="ring">
+   <svg viewBox="0 0 300 220" role="img" aria-label="ചുണ്ടുകൾ ചേർന്ന്, പല്ലുകൾ അകന്ന്, നാക്ക് അണ്ണാക്കിൽ">
+    <ellipse cx="150" cy="112" rx="132" ry="96" fill="rgba(255,255,255,.12)"/>
+    <path d="M60 60 Q150 20 240 60 L240 98 Q150 80 60 98Z" fill="#ffd6cf"/>
+    <g fill="#fff">
+     <rect x="78" y="72" width="22" height="26" rx="6"/><rect x="104" y="70" width="22" height="30" rx="6"/><rect x="130" y="68" width="18" height="32" rx="6"/><rect x="152" y="68" width="18" height="32" rx="6"/><rect x="174" y="70" width="22" height="30" rx="6"/><rect x="200" y="72" width="22" height="26" rx="6"/>
+    </g>
+    <path d="M60 164 Q150 204 240 164 L240 128 Q150 146 60 128Z" fill="#ffd6cf"/>
+    <g fill="#fff">
+     <rect x="80" y="128" width="22" height="22" rx="6"/><rect x="106" y="126" width="20" height="26" rx="6"/><rect x="130" y="126" width="18" height="28" rx="6"/><rect x="152" y="126" width="18" height="28" rx="6"/><rect x="174" y="126" width="20" height="26" rx="6"/><rect x="198" y="128" width="22" height="22" rx="6"/>
+    </g>
+    <path d="M96 118 Q150 92 204 118" stroke="#ff6b57" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <line x1="252" y1="100" x2="252" y2="126" stroke="#fff" stroke-width="2"/>
+    <text x="258" y="117" fill="#fff" font-size="12">gap</text>
+   </svg>
+   <button class="start" id="startW">▶ സ്റ്റെപ്പ് ബൈ സ്റ്റെപ്പ് ചെക്ക് തുടങ്ങാം</button>
+   <div class="q">അല്ലെങ്കിൽ നേരിട്ട്: ഇപ്പോൾ ഞെരിക്കുന്നുണ്ടോ?</div>
+   <div class="btns">
+    <button class="ok" id="relaxed">ഇല്ല, റിലാക്സ് ആണ്</button>
+    <button class="bad" id="caught">ഉണ്ട്, ഇപ്പോൾ നിർത്തി</button>
+   </div>
+   <div class="msg" id="msg" aria-live="polite"></div>
+   <div class="stats">
+    <div class="stat"><b id="sC">0</b><span>ഇന്നത്തെ ചെക്ക്</span></div>
+    <div class="stat"><b id="sK">0</b><span>ഞെരിക്കൽ പിടിച്ചത്</span></div>
+    <div class="stat"><b id="sS">0</b><span>ദിവസ സ്ട്രീക്ക്</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.card h3{font-size:20px;margin-bottom:4px}
+.card p{margin:0 0 12px;color:var(--mut);font-size:15px}
+.go{background:var(--co);color:#fff;padding:0 16px;font-weight:600}
+.go.run{background:var(--ac)}
+.dur{font-size:13px;color:var(--mut);margin-left:8px}
+</style>
+<section class="band">
+ <div class="wrap">
+  <h2>താടി റിലാക്സ് എക്സർസൈസുകൾ</h2>
+  <p class="lede">ദിവസം 2–3 തവണ. ഓരോന്നിനും ടൈമർ ഉണ്ട്. വേദന കൂടുന്നെങ്കിൽ അപ്പോൾ നിർത്തുക.</p>
+  <div class="ex" id="ex"></div>
+ </div>
+</section>
+
+<style>
+.hab{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.h{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:44px}
+.h input{width:22px;height:22px;accent-color:var(--co);flex:none;margin-top:3px}
+.h small{display:block;color:var(--mut);font-size:13px}
+.h.done{background:var(--co2)}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0 18px}
+.bar i{display:block;height:100%;background:var(--co);width:0;transition:width .4s}
+</style>
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>ദിവസേനയുള്ള ശീലങ്ങൾ</h2>
+  <p class="lede">ഇവ ഞെരിക്കൽ കുറയ്ക്കാനും വായ്‌നാറ്റം തടയാനും സഹായിക്കും. <b id="hp">0/0</b></p>
+  <div class="bar"><i id="hb"></i></div>
+  <div class="hab" id="hab"></div>
+ </div>
+</section>
+
+<style>
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:160px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.d{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;font-size:13px;color:var(--mut)}
+.d .c{width:70%;background:var(--co);border-radius:6px 6px 0 0;min-height:2px}
+.d .k{width:70%;background:var(--ac);border-radius:6px 6px 0 0;min-height:0}
+.leg{font-size:13px;color:var(--mut);margin-top:8px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 10px}
+.note{background:var(--co2);border-radius:18px;padding:16px 18px;margin-top:22px}
+.note ul{margin:6px 0 0;padding-left:20px}
+.reset{background:transparent;color:var(--mut);text-decoration:underline;margin-top:10px;padding:0}
+</style>
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>ഈ ആഴ്ച</h2>
+  <p class="lede">റിലാക്സ് ചെക്കുകൾ കൂടുകയും ഞെരിക്കൽ കുറയുകയും ചെയ്യുന്നതാണ് ലക്ഷ്യം.</p>
+  <div class="wk" id="wk"></div>
+  <div class="leg"><i style="background:var(--co)"></i>റിലാക്സ് ചെക്ക് <i style="background:var(--ac)"></i>ഞെരിക്കൽ പിടിച്ചത്</div>
+  <div class="note">
+   <b>ഡോക്ടറെ കാണേണ്ടത് എപ്പോൾ</b>
+   <ul>
+    <li>ഉറക്കത്തിലെ ഞെരിക്കൽ ആപ്പ് കൊണ്ട് നിൽക്കില്ല. ഡെന്റിസ്റ്റ് ഉണ്ടാക്കിത്തരുന്ന night guard ആണ് പല്ലിനെ സംരക്ഷിക്കുന്നത്.</li>
+    <li>താടിയിലെ നീര് ഒരാഴ്ചയിൽ കൂടുതൽ നിൽക്കുകയോ, പനി, വായ തുറക്കാൻ പ്രയാസം, പല്ലുവേദന എന്നിവ ഉണ്ടാകുകയോ ചെയ്താൽ വേഗം ഡോക്ടറെ കാണുക.</li>
+    <li>വായ്‌നാറ്റം മാറുന്നില്ലെങ്കിൽ മോണയുടെയോ പല്ലിന്റെയോ പ്രശ്നം ആകാം. ഡെന്റൽ ചെക്കപ്പ് നല്ലതാണ്.</li>
+   </ul>
+  </div>
+  <button class="reset" id="reset">ഇന്നത്തെ ഡാറ്റ മായ്ക്കുക</button>
+ </div>
+</section>
+
+<style>
+.wz{position:fixed;inset:0;background:var(--co);color:#fff;display:none;flex-direction:column;z-index:50;padding:max(16px,env(safe-area-inset-top)) 18px 18px}
+.wz.on{display:flex}
+.wtop{display:flex;justify-content:space-between;align-items:center;max-width:560px;width:100%;margin:0 auto}
+.dots{display:flex;gap:6px}.dots i{width:28px;height:6px;border-radius:4px;background:rgba(255,255,255,.3)}.dots i.a{background:#fff}
+.x{background:rgba(255,255,255,.15);color:#fff;width:44px}
+.wbody{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;max-width:560px;width:100%;margin:0 auto;overflow-y:auto}
+.snum{font-size:15px;opacity:.85;margin-bottom:4px}
+.wbody h2{font-size:clamp(28px,7vw,40px);margin-bottom:10px}
+.wbody p{font-size:17px;opacity:.92;margin:12px 0 0;max-width:42ch}
+.pic{width:min(78vw,300px);aspect-ratio:1;background:rgba(255,255,255,.1);border-radius:50%;display:grid;place-items:center;margin-top:8px}
+.pic svg{width:86%;height:86%}
+.wnav{display:flex;gap:10px;max-width:560px;width:100%;margin:12px auto 0}
+.wnav button{flex:1;font-weight:700;font-size:17px;min-height:54px}
+.back{background:rgba(255,255,255,.15);color:#fff}.next{background:#fff;color:var(--co)}
+.breath{width:60%;height:60%;border-radius:50%;background:#fff;opacity:.9;display:grid;place-items:center;color:var(--co);font-weight:700;font-size:20px;transition:transform 4s ease-in-out;transform:scale(.55)}
+.breath.big{transform:scale(1)}
+.wz .res{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:18px}
+.wz .res button{min-height:56px;font-weight:700;font-size:17px}
+</style>
+<div class="wz" id="wz" role="dialog" aria-modal="true" aria-label="താടി ചെക്ക്">
+ <div class="wtop"><div class="dots" id="dots"></div><button class="x" id="wx" aria-label="അടയ്ക്കുക">✕</button></div>
+ <div class="wbody" id="wb"></div>
+ <div class="wnav" id="wn"><button class="back" id="wback">‹ പിന്നോട്ട്</button><button class="next" id="wnext">അടുത്തത് ›</button></div>
+</div>
+
+<script>
+{
+const SK='#ffd6cf',LIP='#ff8f80',AC='#ff6b57';
+const SV={
+ stop:`<svg viewBox="0 0 200 200"><ellipse cx="100" cy="100" rx="62" ry="76" fill="${SK}"/><circle cx="76" cy="84" r="6" fill="#13233a"/><circle cx="124" cy="84" r="6" fill="#13233a"/><path d="M66 70l18 6M134 70l-18 6" stroke="#13233a" stroke-width="4" stroke-linecap="round"/><rect x="72" y="122" width="56" height="20" rx="6" fill="#fff" stroke="#13233a" stroke-width="3"/><path d="M72 132h56M84 122v20M100 122v20M116 122v20" stroke="#13233a" stroke-width="2"/><circle cx="50" cy="128" r="14" fill="${AC}" opacity=".55"/><circle cx="150" cy="128" r="14" fill="${AC}" opacity=".55"/><text x="100" y="30" text-anchor="middle" font-size="26" fill="#fff" font-weight="700">?</text></svg>`,
+ lips:`<svg viewBox="0 0 200 200"><ellipse cx="100" cy="100" rx="62" ry="76" fill="${SK}"/><circle cx="76" cy="84" r="6" fill="#13233a"/><circle cx="124" cy="84" r="6" fill="#13233a"/><path d="M70 132 Q85 122 100 128 Q115 122 130 132 Q115 146 100 144 Q85 146 70 132Z" fill="${LIP}"/><path d="M70 132 Q100 136 130 132" stroke="#b5473b" stroke-width="3" fill="none"/><circle cx="100" cy="134" r="30" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/></svg>`,
+ teeth:`<svg viewBox="0 0 200 200"><path d="M30 50 Q100 20 170 50 L170 84 Q100 70 30 84Z" fill="${SK}"/><g fill="#fff"><rect x="44" y="60" width="20" height="24" rx="5"/><rect x="68" y="58" width="20" height="28" rx="5"/><rect x="92" y="57" width="16" height="30" rx="5"/><rect x="112" y="58" width="20" height="28" rx="5"/><rect x="136" y="60" width="20" height="24" rx="5"/></g><path d="M30 150 Q100 180 170 150 L170 118 Q100 132 30 118Z" fill="${SK}"/><g fill="#fff"><rect x="46" y="116" width="20" height="22" rx="5"/><rect x="70" y="114" width="20" height="26" rx="5"/><rect x="94" y="113" width="14" height="28" rx="5"/><rect x="112" y="114" width="20" height="26" rx="5"/><rect x="136" y="116" width="20" height="22" rx="5"/></g><path d="M100 90v18M93 96l7-7 7 7M93 102l7 7 7-7" stroke="${AC}" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+ tongue:`<svg viewBox="0 0 200 200"><path d="M40 60 Q110 30 165 70 L165 150 Q110 175 40 150Z" fill="${SK}"/><path d="M48 76 Q110 46 160 82" stroke="#e8a99f" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M60 140 Q70 100 110 84 Q140 78 150 96 Q140 124 60 140Z" fill="${AC}"/><rect x="146" y="72" width="12" height="20" rx="4" fill="#fff"/><rect x="146" y="118" width="12" height="20" rx="4" fill="#fff"/><path d="M118 66 l12 -14 M130 52 l-12 2 M130 52 l2 12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><text x="100" y="188" text-anchor="middle" font-size="14" fill="#fff">അണ്ണാക്ക് ↑</text></svg>`,
+ shoulders:`<svg viewBox="0 0 200 200"><ellipse cx="100" cy="70" rx="34" ry="42" fill="${SK}"/><path d="M84 66h6M110 66h6" stroke="#13233a" stroke-width="4" stroke-linecap="round"/><path d="M90 88 Q100 94 110 88" stroke="#b5473b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 190 Q24 132 100 124 Q176 132 180 190Z" fill="#fff" opacity=".9"/><path d="M40 118v24M33 135l7 8 7-8M160 118v24M153 135l7 8 7-8" stroke="${AC}" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`
+};
+const STEPS=[
+ {h:'ഒന്ന് നിർത്തൂ',p:'ചെയ്യുന്നതെല്ലാം ഒരു നിമിഷം നിർത്തുക. ഇപ്പോൾ പല്ലുകൾ തമ്മിൽ അമർത്തിയാണോ ഇരിക്കുന്നത്? കവിളിലെ പേശി മുറുകിയിട്ടുണ്ടോ എന്ന് ശ്രദ്ധിക്കൂ.',s:'stop'},
+ {h:'ചുണ്ടുകൾ ചേർക്കുക',p:'ചുണ്ടുകൾ മെല്ലെ തമ്മിൽ ചേർത്തുവെക്കുക. അമർത്തേണ്ട, വെറുതെ തൊട്ടിരുന്നാൽ മതി.',s:'lips'},
+ {h:'പല്ലുകൾ അകറ്റുക',p:'ചുണ്ട് ചേർന്നിരിക്കുമ്പോഴും ഉള്ളിൽ പല്ലുകൾ തമ്മിൽ തൊടരുത്. മുകളിലെയും താഴത്തെയും പല്ലുകൾക്കിടയിൽ ചെറിയൊരു അകലം വേണം.',s:'teeth'},
+ {h:'നാക്ക് അണ്ണാക്കിൽ',p:'"N" എന്ന് പറയുന്നപോലെ നാക്കിന്റെ അറ്റം മുകളിലെ പല്ലിന് പിന്നിൽ അണ്ണാക്കിൽ മെല്ലെ വെക്കുക. ഇങ്ങനെ വെച്ചാൽ പല്ല് ഞെരിക്കാൻ ബുദ്ധിമുട്ടാണ്.',s:'tongue'},
+ {h:'തോളുകൾ താഴ്ത്തുക',p:'തോളുകൾ ചെവിയിൽ നിന്ന് താഴേക്ക് അയച്ചിടുക. മുഖവും നെറ്റിയും റിലാക്സ് ചെയ്യുക.',s:'shoulders'},
+ {h:'3 നീണ്ട ശ്വാസം',p:'വൃത്തം വലുതാകുമ്പോൾ ശ്വാസം ഉള്ളിലേക്ക്, ചെറുതാകുമ്പോൾ പുറത്തേക്ക്. താടി ഇതേ പൊസിഷനിൽ വെക്കുക.',s:'breath'},
+ {h:'എങ്ങനെയുണ്ടായിരുന്നു?',p:'സ്റ്റെപ്പ് 1-ൽ നോക്കുമ്പോൾ പല്ല് ഞെരിക്കുകയായിരുന്നോ?',s:'result'}
+];
+let wi=0,bt=null;
+const W=id=>document.getElementById(id);
+function wDraw(){
+ clearTimeout(bt);const s=STEPS[wi];
+ W('dots').innerHTML=STEPS.map((_,i)=>`<i class="${i<=wi?'a':''}"></i>`).join('');
+ let pic;
+ if(s.s==='breath')pic=`<div class="pic"><div class="breath" id="br">ശ്വാസം</div></div>`;
+ else if(s.s==='result')pic=`<div class="res"><button class="ok" id="wr1">ഇല്ല, റിലാക്സ് ആയിരുന്നു</button><button class="bad" id="wr2">ഉണ്ടായിരുന്നു, ഇപ്പോൾ നിർത്തി</button></div>`;
+ else pic=`<div class="pic">${SV[s.s]}</div>`;
+ W('wb').innerHTML=`<div class="snum">സ്റ്റെപ്പ് ${wi+1} / ${STEPS.length}</div><h2>${s.h}</h2>${s.s==='result'?'':pic}<p>${s.p}</p>${s.s==='result'?pic:''}`;
+ W('wback').style.visibility=wi?'visible':'hidden';
+ W('wnext').style.display=s.s==='result'?'none':'';
+ W('wnext').textContent=wi===STEPS.length-2?'പൂർത്തിയായി ›':'അടുത്തത് ›';
+ if(s.s==='breath'){let n=0;const br=W('br');const cyc=()=>{if(n>=6){br.textContent='നന്നായി ✓';return}const inh=n%2===0;br.classList.toggle('big',inh);br.textContent=inh?'ഉള്ളിലേക്ക്…':'പുറത്തേക്ക്…';n++;bt=setTimeout(cyc,4000)};bt=setTimeout(cyc,300)}
+ if(s.s==='result'){W('wr1').onclick=()=>{W('relaxed').click();wClose()};W('wr2').onclick=()=>{W('caught').click();wClose()}}
+}
+function wOpen(){wi=0;W('wz').classList.add('on');document.body.style.overflow='hidden';wDraw();W('wnext').focus()}
+function wClose(){clearTimeout(bt);W('wz').classList.remove('on');document.body.style.overflow='';if(location.hash==='#check')history.replaceState(null,'',location.pathname+location.search)}
+W('startW').onclick=wOpen;W('wx').onclick=wClose;
+W('wnext').onclick=()=>{if(wi<STEPS.length-1){wi++;wDraw()}};
+W('wback').onclick=()=>{if(wi>0){wi--;wDraw()}};
+document.addEventListener('keydown',e=>{if(!W('wz').classList.contains('on'))return;if(e.key==='Escape')wClose();if(e.key==='ArrowRight')W('wnext').click();if(e.key==='ArrowLeft')W('wback').click()});
+window.openCheck=wOpen;
+if(location.hash==='#check')wOpen();
+window.addEventListener('hashchange',()=>{if(location.hash==='#check')wOpen()});
+}
+</script>
+
+<script>
+{
+const EX=[
+ {t:'N-പൊസിഷൻ',d:'നാക്ക് അണ്ണാക്കിൽ, "N" എന്ന് പറയുന്നപോലെ. പല്ലുകൾ അകന്ന്, ചുണ്ട് ചേർത്ത്. അങ്ങനെ തന്നെ ഇരിക്കുക.',s:60},
+ {t:'മെല്ലെ വായ തുറക്കൽ',d:'നാക്ക് അണ്ണാക്കിൽ വെച്ചുകൊണ്ട് വായ പതുക്കെ തുറന്ന് അടയ്ക്കുക. 10 തവണ.',s:60},
+ {t:'കവിൾ മസാജ്',d:'ചെവിക്ക് മുന്നിലെ താടിയെല്ലിന്റെ പേശിയിൽ വിരലുകൾ കൊണ്ട് വട്ടത്തിൽ മെല്ലെ തടവുക.',s:90},
+ {t:'ബോക്സ് ബ്രീത്തിങ്',d:'4 എണ്ണുന്നതുവരെ ശ്വാസം ഉള്ളിലേക്ക്, 4 പിടിച്ചുവെക്കുക, 4 പുറത്തേക്ക്, 4 നിർത്തുക. സ്ട്രെസ് കുറയ്ക്കും.',s:120},
+ {t:'ചൂട് പിടിക്കൽ',d:'ചൂടുവെള്ളത്തിൽ മുക്കിയ തുണി താടിയിൽ വെക്കുക. നീരും വേദനയും കുറയാൻ, പ്രത്യേകിച്ച് രാത്രി.',s:600}
+];
+const HAB=[
+ ['water','വെള്ളം 8 ഗ്ലാസ്','വായ ഉണങ്ങുന്നത് വായ്‌നാറ്റം കൂട്ടും'],
+ ['caff','ചായ/കാപ്പി ഉച്ചയ്ക്ക് 2 മണിക്ക് ശേഷം വേണ്ട','കഫീൻ ഞെരിക്കൽ കൂട്ടാം'],
+ ['gum','ച്യൂയിങ് ഗം, പേന കടിക്കൽ ഒഴിവാക്കി','താടിപ്പേശിക്ക് വിശ്രമം കൊടുക്കാൻ'],
+ ['hard','കട്ടിയുള്ള ഭക്ഷണം കുറച്ചു','നീര് മാറുന്നതുവരെ മൃദുവായ ഭക്ഷണം'],
+ ['ex','എക്സർസൈസുകൾ 2 തവണ ചെയ്തു','മുകളിലെ ടൈമറുകൾ ഉപയോഗിക്കാം'],
+ ['brush','രണ്ടു നേരം ബ്രഷ്, ഫ്ലോസ്, നാക്ക് വൃത്തിയാക്കൽ','വായ്‌നാറ്റത്തിന് ഏറ്റവും പ്രധാനം'],
+ ['smoke','പുകവലി/മദ്യം ഒഴിവാക്കി','ഇവ രാത്രിയിലെ ഞെരിക്കൽ കൂട്ടാം'],
+ ['screen','ഉറങ്ങുന്നതിന് 30 മിനിറ്റ് മുൻപ് ഫോൺ മാറ്റിവെച്ചു','ശാന്തമായ ഉറക്കം'],
+ ['warm','രാത്രി താടിയിൽ ചൂട് പിടിച്ചു','10 മിനിറ്റ്'],
+ ['guard','Night guard ധരിച്ചു (ഉണ്ടെങ്കിൽ)','ഡെന്റിസ്റ്റ് തന്നിട്ടുണ്ടെങ്കിൽ']
+];
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+let st={};
+try{st=JSON.parse(localStorage.getItem('jawcoach')||'{}')}catch(e){st={}}
+const save=()=>{try{localStorage.setItem('jawcoach',JSON.stringify(st))}catch(e){}};
+const day=k=>(st[k]=st[k]||{c:0,k:0,h:{}});
+const today=()=>day(key(new Date()));
+const $=id=>document.getElementById(id);
+
+function streak(){let n=0,d=new Date();for(;;){const r=st[key(d)];if(r&&(r.c+r.k)>0){n++;d.setDate(d.getDate()-1)}else break}return n}
+function render(){
+ const t=today();
+ $('sC').textContent=t.c;$('sK').textContent=t.k;$('sS').textContent=streak();
+ const done=HAB.filter(h=>t.h[h[0]]).length;
+ $('hp').textContent=done+'/'+HAB.length;$('hb').style.width=(done/HAB.length*100)+'%';
+ $('hab').innerHTML=HAB.map(h=>`<label class="h${t.h[h[0]]?' done':''}"><input type="checkbox" data-h="${h[0]}"${t.h[h[0]]?' checked':''}><span>${h[1]}<small>${h[2]}</small></span></label>`).join('');
+ const days=[],names=['ഞാ','തി','ചൊ','ബു','വ്യാ','വെ','ശ'];
+ for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const r=st[key(d)]||{c:0,k:0};days.push({n:names[d.getDay()],c:r.c,k:r.k})}
+ const mx=Math.max(4,...days.map(d=>Math.max(d.c,d.k)));
+ $('wk').innerHTML=days.map(d=>`<div class="d"><div style="display:flex;gap:3px;align-items:flex-end;width:100%;justify-content:center;flex:1"><div class="c" style="height:${d.c/mx*100}%"></div><div class="k" style="height:${d.k/mx*100}%"></div></div>${d.n}</div>`).join('');
+}
+$('hab').addEventListener('change',e=>{const k=e.target.dataset.h;if(!k)return;today().h[k]=e.target.checked;save();render()});
+const tips=['നന്നായി! ഇതുപോലെ തുടരൂ 👍'.replace(' 👍',''),'സൂപ്പർ. തോളുകളും ഒന്ന് താഴ്ത്തൂ.','നല്ലത്. ഒരു ഗ്ലാസ് വെള്ളം കുടിക്കാം.'];
+$('relaxed').onclick=()=>{today().c++;save();render();$('msg').textContent=tips[Math.floor(Math.random()*tips.length)]};
+$('caught').onclick=()=>{today().k++;save();render();$('msg').textContent='ശ്രദ്ധിച്ചത് തന്നെ വലിയ കാര്യം. ഇപ്പോൾ പല്ല് അകറ്റി, നാക്ക് അണ്ണാക്കിൽ, 3 നീണ്ട ശ്വാസം.'};
+$('reset').onclick=()=>{delete st[key(new Date())];save();render();$('msg').textContent=''};
+
+/* exercise timers */
+$('ex').innerHTML=EX.map((x,i)=>`<div class="card"><h3>${x.t}</h3><p>${x.d}</p><button class="go" data-i="${i}">തുടങ്ങാം</button><span class="dur" id="du${i}">${x.s>=60?x.s/60+' മിനിറ്റ്':x.s+' സെക്കന്റ്'}</span></div>`).join('');
+let run=null;
+const fmt=s=>Math.floor(s/60)+':'+pad(s%60);
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=660;g.gain.value=.15;o.start();o.stop(a.currentTime+.4)}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+$('ex').addEventListener('click',e=>{
+ const b=e.target.closest('.go');if(!b)return;const i=+b.dataset.i;
+ if(run){clearInterval(run.t);const ob=document.querySelector(`.go[data-i="${run.i}"]`);ob.classList.remove('run');ob.textContent='തുടങ്ങാം';$('du'+run.i).textContent=fmt(EX[run.i].s);if(run.i===i){run=null;return}}
+ let left=EX[i].s;b.classList.add('run');b.textContent='നിർത്തുക';$('du'+i).textContent=fmt(left);
+ run={i,t:setInterval(()=>{left--;$('du'+i).textContent=fmt(left);if(left<=0){clearInterval(run.t);run=null;b.classList.remove('run');b.textContent='വീണ്ടും';$('du'+i).textContent='കഴിഞ്ഞു ✓';beep()}},1000)};
+});
+
+/* in-page reminder */
+let rem=null,due=0;
+function setRem(m){clearInterval(rem);rem=null;$('next').textContent='';try{localStorage.setItem('jawiv',m)}catch(e){}
+ if(!+m)return;due=Date.now()+m*60000;
+ rem=setInterval(()=>{const s=Math.max(0,Math.round((due-Date.now())/1000));$('next').textContent='അടുത്തത്: '+fmt(s);
+  if(s<=0){beep();$('msg').textContent='⏰ താടി ചെക്ക് സമയം!';due=Date.now()+m*60000;if(window.openCheck)window.openCheck()}},1000)}
+if(window.Android){
+ /* inside the APK: reminders come from the phone even when the app is closed */
+ const hrs=(sel)=>Array.from({length:24},(_,h)=>`<option value="${h}"${h===sel?' selected':''}>${h<12?(h||12)+' AM':(h===12?12:h-12)+' PM'}</option>`).join('');
+ const iv=Android.getInterval();
+ const box=document.querySelector('.timer');
+ box.innerHTML=`<div style="width:100%"><b>ഫോൺ റിമൈൻഡർ (ആപ്പ് അടച്ചാലും വരും)</b></div>
+  <label for="niv">ഓരോ</label><select id="niv">${[[0,'ഓഫ്'],[30,'30 മിനിറ്റ്'],[60,'1 മണിക്കൂർ'],[120,'2 മണിക്കൂർ'],[180,'3 മണിക്കൂർ']].map(o=>`<option value="${o[0]}"${o[0]===iv?' selected':''}>${o[1]}</option>`).join('')}</select>
+  <label for="ns">മുതൽ</label><select id="ns">${hrs(Android.getStart())}</select>
+  <label for="ne">വരെ</label><select id="ne">${hrs(Android.getEnd())}</select>
+  <label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="nn" style="width:22px;height:22px"${Android.getNight()?' checked':''}> രാത്രി 10 മണിക്ക് ഉറക്ക റൂട്ടീൻ</label>
+  <button class="tbtn" id="nt">ടെസ്റ്റ് നോട്ടിഫിക്കേഷൻ</button><span id="nsv"></span>`;
+ const saveN=()=>{const s=+$('ns').value,e=+$('ne').value;if(e<=s){$('nsv').textContent='"വരെ" സമയം "മുതൽ" സമയത്തിന് ശേഷമാകണം';return}
+  Android.save(+$('niv').value,s,e,$('nn').checked);$('nsv').textContent='സേവ് ചെയ്തു ✓'};
+ ['niv','ns','ne','nn'].forEach(id=>$(id).addEventListener('change',saveN));
+ $('nt').onclick=()=>Android.test();
+}else{
+ $('iv').onchange=e=>setRem(e.target.value);
+ try{const v=localStorage.getItem('jawiv');if(v){$('iv').value=v;setRem(v)}}catch(e){}
+}
+render();
+}
+</script>
+</body>
+</html>
