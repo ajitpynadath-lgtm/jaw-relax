@@ -320,6 +320,14 @@ if(window.Android){
   Android.save(+$('niv').value,s,e,$('nn').checked);$('nsv').textContent='സേവ് ചെയ്തു ✓'};
  ['niv','ns','ne','nn'].forEach(id=>$(id).addEventListener('change',saveN));
  $('nt').onclick=()=>Android.test();
+ const sb=document.createElement('div');sb.id='nstat';sb.style.cssText='width:100%;background:rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;margin-top:6px';box.appendChild(sb);
+ window.refreshStatus=()=>{const r=Android.status().split('|');
+  if(r[0]==='NOTIF'){sb.innerHTML='⚠️ <b>നോട്ടിഫിക്കേഷൻ ഓഫ് ആണ്.</b> അതുകൊണ്ടാണ് റിമൈൻഡർ വരാത്തത്.<br><button class="tbtn" id="fixN" style="margin-top:8px">നോട്ടിഫിക്കേഷൻ ഓൺ ചെയ്യുക</button>';$('fixN').onclick=()=>Android.openNotif();return}
+  let h='✅ അടുത്ത താടി ചെക്ക്: <b>'+r[1]+'</b><br>🌙 ഉറക്ക റൂട്ടീൻ: <b>'+r[2]+'</b>';
+  if(r[0]==='BATTERY')h+='<br>⚠️ ബാറ്ററി സേവർ റിമൈൻഡറുകൾ തടഞ്ഞേക്കാം.<br><button class="tbtn" id="fixB" style="margin-top:8px">ബാറ്ററി നിയന്ത്രണം ഒഴിവാക്കുക</button>';
+  sb.innerHTML=h;const fb=$('fixB');if(fb)fb.onclick=()=>Android.openBattery()};
+ refreshStatus();
+ ['niv','ns','ne','nn'].forEach(id=>$(id).addEventListener('change',()=>setTimeout(refreshStatus,200)));
 }else{
  $('iv').onchange=e=>setRem(e.target.value);
  try{const v=localStorage.getItem('jawiv');if(v){$('iv').value=v;setRem(v)}}catch(e){}

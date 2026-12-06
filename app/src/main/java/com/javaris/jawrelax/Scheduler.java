@@ -41,8 +41,15 @@ public final class Scheduler {
     }
 
     public static void scheduleAll(Context c) {
-        set(c, TYPE_CHECK, nextCheck(c));
-        set(c, TYPE_NIGHT, night(c) ? nextNight() : -1);
+        long a = nextCheck(c), b = night(c) ? nextNight() : -1;
+        set(c, TYPE_CHECK, a);
+        set(c, TYPE_NIGHT, b);
+        prefs(c).edit().putLong("nextCheck", a).putLong("nextNight", b).apply();
+    }
+
+    public static boolean exactAllowed(Context c) {
+        if (Build.VERSION.SDK_INT < 31) return true;
+        return c.getSystemService(AlarmManager.class).canScheduleExactAlarms();
     }
 
     static long nextCheck(Context c) {
@@ -88,6 +95,14 @@ public final class Scheduler {
         PendingIntent pi = PendingIntent.getBroadcast(c, type, i,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         am.cancel(pi);
-        if (when > 0) am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, when, pi);
+        if (when <= 0) return;
+        // exact + allowed while the phone sleeps, so Doze does not hold the reminder back
+        if (exactAllowed(c)) {
+            try {
+                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, when, pi);
+                return;
+            } catch (SecurityException ignored) { }
+        }
+        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, when, pi);
     }
 }

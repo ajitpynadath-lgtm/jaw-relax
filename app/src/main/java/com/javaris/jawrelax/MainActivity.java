@@ -3,7 +3,14 @@ package com.javaris.jawrelax;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.NotificationManager;
 import android.content.Intent;
+import android.net.Uri;
+import android.os.PowerManager;
+import android.provider.Settings;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
@@ -51,6 +58,13 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        Scheduler.scheduleAll(this);
+        if (pageReady) web.evaluateJavascript("window.refreshStatus&&window.refreshStatus()", null);
+    }
+
+    @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         if (intent.getBooleanExtra("check", false)) {
@@ -85,6 +99,38 @@ public class MainActivity extends Activity {
                     .putInt("start", start).putInt("end", end)
                     .putBoolean("night", night).apply();
             Scheduler.scheduleAll(MainActivity.this);
+        }
+
+        /** One line the page shows: permission problems first, else when the next reminders ring. */
+        @JavascriptInterface
+        public String status() {
+            MainActivity a = MainActivity.this;
+            NotificationManager nm = getSystemService(NotificationManager.class);
+            if (!nm.areNotificationsEnabled()) return "NOTIF";
+            PowerManager pm = getSystemService(PowerManager.class);
+            boolean battery = Build.VERSION.SDK_INT >= 23 && !pm.isIgnoringBatteryOptimizations(getPackageName());
+            SimpleDateFormat f = new SimpleDateFormat("EEE h:mm a", Locale.ENGLISH);
+            long n1 = Scheduler.prefs(a).getLong("nextCheck", -1), n2 = Scheduler.prefs(a).getLong("nextNight", -1);
+            String t = (n1 > 0 ? f.format(new Date(n1)) : "-") + "|" + (n2 > 0 ? f.format(new Date(n2)) : "-");
+            return (battery ? "BATTERY|" : "OK|") + t;
+        }
+
+        @JavascriptInterface
+        public void openNotif() {
+            Intent i = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+            startActivity(i);
+        }
+
+        @JavascriptInterface
+        public void openBattery() {
+            try {
+                startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                        Uri.parse("package:" + getPackageName())));
+            } catch (Exception e) {
+                startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:" + getPackageName())));
+            }
         }
 
         @JavascriptInterface
