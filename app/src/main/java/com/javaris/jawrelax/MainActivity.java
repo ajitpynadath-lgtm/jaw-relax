@@ -90,6 +90,13 @@ public class MainActivity extends Activity {
         @JavascriptInterface public int getStart() { return Scheduler.startHour(MainActivity.this); }
         @JavascriptInterface public int getEnd() { return Scheduler.endHour(MainActivity.this); }
         @JavascriptInterface public boolean getNight() { return Scheduler.night(MainActivity.this); }
+        @JavascriptInterface public boolean getTips() { return Scheduler.tips(MainActivity.this); }
+
+        @JavascriptInterface
+        public void saveTips(boolean on) {
+            Scheduler.prefs(MainActivity.this).edit().putBoolean("tips", on).apply();
+            Scheduler.scheduleAll(MainActivity.this);
+        }
 
         @JavascriptInterface
         public void save(int interval, int start, int end, boolean night) {
@@ -110,8 +117,10 @@ public class MainActivity extends Activity {
             PowerManager pm = getSystemService(PowerManager.class);
             boolean battery = Build.VERSION.SDK_INT >= 23 && !pm.isIgnoringBatteryOptimizations(getPackageName());
             SimpleDateFormat f = new SimpleDateFormat("EEE h:mm a", Locale.ENGLISH);
-            long n1 = Scheduler.prefs(a).getLong("nextCheck", -1), n2 = Scheduler.prefs(a).getLong("nextNight", -1);
-            String t = (n1 > 0 ? f.format(new Date(n1)) : "-") + "|" + (n2 > 0 ? f.format(new Date(n2)) : "-");
+            long n1 = Scheduler.prefs(a).getLong("nextCheck", -1), n2 = Scheduler.prefs(a).getLong("nextNight", -1),
+                    n3 = Scheduler.prefs(a).getLong("nextTip", -1);
+            String t = (n1 > 0 ? f.format(new Date(n1)) : "-") + "|" + (n2 > 0 ? f.format(new Date(n2)) : "-")
+                    + "|" + (n3 > 0 ? f.format(new Date(n3)) : "-");
             return (battery ? "BATTERY|" : "OK|") + t;
         }
 
@@ -135,5 +144,8 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void test() { ReminderReceiver.show(MainActivity.this, Scheduler.TYPE_CHECK); }
+
+        /** Today's thought and two food tips, same as the notifications. */
+        @JavascriptInterface public String todayQuote() { return Tips.pick(Tips.QUOTES, 0); }
     }
 }

@@ -45,6 +45,9 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .rule{background:rgba(255,255,255,.1);border-radius:18px;padding:16px 18px}
 .rule ol{margin:6px 0 0;padding-left:22px}.rule li{margin:4px 0}
 .start{width:100%;background:var(--ac);color:#fff;font-weight:700;font-size:18px;min-height:56px;margin:8px 0 4px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.quote{background:#fff;color:var(--co);border-radius:18px;padding:14px 18px;margin-bottom:14px;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.quote span{font-size:13px;font-weight:600;color:var(--ac)}
+.quote p{margin:2px 0 0;font-family:"Baloo Chettan 2","Noto Sans Malayalam",sans-serif;font-size:20px;line-height:1.3;color:#13233a}
 .msg{min-height:26px;margin-top:10px;font-weight:600}
 .timer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;font-size:14px}
 .timer select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:0;padding:0 10px}
@@ -56,6 +59,7 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
   <div>
    <h1>പല്ല് ഞെരിക്കൽ നിർത്താം</h1>
    <p class="sub">ഓരോ റിമൈൻഡർ വരുമ്പോഴും ഇവിടെ വന്ന് താടി ചെക്ക് ചെയ്യുക. പകൽ സമയത്തെ ഞെരിക്കൽ കൂടുതലും നമ്മൾ അറിയാതെ ചെയ്യുന്ന ഒരു ശീലമാണ്. അത് ശ്രദ്ധിച്ചു തുടങ്ങുന്നതാണ് ആദ്യത്തെ പടി.</p>
+   <div class="quote" id="quote"><span>ഇന്നത്തെ ചിന്ത</span><p id="qt"></p></div>
    <div class="rule">
     <b>ശരിയായ താടി പൊസിഷൻ</b>
     <ol>
@@ -116,6 +120,52 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
   <h2>താടി റിലാക്സ് എക്സർസൈസുകൾ</h2>
   <p class="lede">ദിവസം 2–3 തവണ. ഓരോന്നിനും ടൈമർ ഉണ്ട്. വേദന കൂടുന്നെങ്കിൽ അപ്പോൾ നിർത്തുക.</p>
   <div class="ex" id="ex"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>വായ്‌നാറ്റം മാറ്റാനുള്ള റൂട്ടീൻ</h2>
+  <p class="lede">രാവിലെയും രാത്രി ഉറങ്ങുന്നതിന് മുൻപും ഈ ക്രമത്തിൽ. ഓരോന്നിനും ടൈമർ ഉണ്ട്.</p>
+  <div class="ex" id="ex2"></div>
+  <p class="lede" style="margin-top:14px">ഇതെല്ലാം ചെയ്തിട്ടും 2 ആഴ്ചയിൽ വായ്‌നാറ്റം മാറുന്നില്ലെങ്കിൽ, മോണയിലോ പല്ലിലോ ഇൻഫെക്ഷൻ ആകാം. പ്രത്യേകിച്ച് താടിയിൽ നീരും ഉള്ളപ്പോൾ. ഡെന്റിസ്റ്റിനെ കാണിക്കുക.</p>
+ </div>
+</section>
+
+<style>
+.food{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 18px}
+.slot{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.slot:last-child{border:0}
+.slot b{font-family:"Baloo Chettan 2";font-size:20px;color:var(--co);white-space:nowrap}
+.slot small{display:block;color:var(--mut);font-size:13px}
+.side{display:flex;flex-direction:column;gap:14px}
+.box{border-radius:18px;padding:14px 18px}
+.box ul{margin:6px 0 0;padding-left:20px}.box li{margin:3px 0}
+.yes{background:var(--co2)}.no{background:light-dark(#ffe8e4,#3a1f22)}
+@media(max-width:760px){.food{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>ഭക്ഷണ രീതി</h2>
+  <p class="lede">എല്ലാ ദിവസവും ഒരേ താളം. താടിക്ക് വിശ്രമം കിട്ടാനും വായ്‌നാറ്റം കുറയാനും. ടിപ്പുകൾ ദിവസം 3 തവണ നോട്ടിഫിക്കേഷനായി വരും.</p>
+  <div class="food">
+   <div class="plan" id="plan"></div>
+   <div class="side">
+    <div class="box yes"><b>കഴിക്കാം</b><ul>
+     <li>മൃദുവായവ: ഇഡ്ഡലി, ദോശ, കഞ്ഞി, ഓട്സ്, പുട്ട്</li>
+     <li>പരിപ്പ്, മീൻകറി, മുട്ട, വേവിച്ച പച്ചക്കറി</li>
+     <li>തൈര്, മോര്, ഇളനീര്, പപ്പായ, പഴം, തണ്ണിമത്തൻ</li>
+     <li>ദിവസം 8 ഗ്ലാസ് വെള്ളം</li></ul></div>
+    <div class="box no"><b>ഒഴിവാക്കാം</b><ul>
+     <li>ഐസ് ചവയ്ക്കൽ, ച്യൂയിങ് ഗം, മുഴുവൻ നട്സ്</li>
+     <li>കട്ടിയുള്ള ഇറച്ചി, കട്ടിയുള്ള ബ്രെഡ്</li>
+     <li>ഉച്ചയ്ക്ക് 2 മണിക്ക് ശേഷം ചായ, കാപ്പി, എനർജി ഡ്രിങ്ക്</li>
+     <li>മധുരം, സോഫ്റ്റ് ഡ്രിങ്ക്, പുകവലി, മദ്യം</li>
+     <li>രാത്രി വൈകിയുള്ള വലിയ ഭക്ഷണം</li></ul></div>
+   </div>
+  </div>
+  <p class="lede" style="margin-top:12px;font-size:14px">പൊതുവായ നിർദ്ദേശങ്ങളാണ്. ഡോക്ടർ പ്രത്യേക ഡയറ്റ് പറഞ്ഞിട്ടുണ്ടെങ്കിൽ അത് പിന്തുടരുക.</p>
  </div>
 </section>
 
@@ -248,6 +298,23 @@ const EX=[
  {t:'ബോക്സ് ബ്രീത്തിങ്',d:'4 എണ്ണുന്നതുവരെ ശ്വാസം ഉള്ളിലേക്ക്, 4 പിടിച്ചുവെക്കുക, 4 പുറത്തേക്ക്, 4 നിർത്തുക. സ്ട്രെസ് കുറയ്ക്കും.',s:120},
  {t:'ചൂട് പിടിക്കൽ',d:'ചൂടുവെള്ളത്തിൽ മുക്കിയ തുണി താടിയിൽ വെക്കുക. നീരും വേദനയും കുറയാൻ, പ്രത്യേകിച്ച് രാത്രി.',s:600}
 ];
+EX.push(
+ {t:'ബ്രഷിങ്',d:'മൃദുവായ ബ്രഷും ഫ്ലൂറൈഡ് പേസ്റ്റും. എല്ലാ പല്ലുകളുടെയും എല്ലാ വശവും, മോണയോട് ചേർന്ന് മെല്ലെ.',s:120,g:2},
+ {t:'നാക്ക് വൃത്തിയാക്കൽ',d:'Tongue cleaner അല്ലെങ്കിൽ ബ്രഷ് കൊണ്ട് നാക്കിന്റെ പിന്നിൽ നിന്ന് മുന്നോട്ട് 5–6 തവണ. വായ്‌നാറ്റത്തിന് ഏറ്റവും പ്രധാനം.',s:30,g:2},
+ {t:'ഫ്ലോസ്',d:'പല്ലുകൾക്കിടയിൽ കുടുങ്ങിയ ഭക്ഷണം ഫ്ലോസ് കൊണ്ട് എടുക്കുക. ബ്രഷ് എത്താത്ത ഇടമാണ്.',s:60,g:2},
+ {t:'മൗത്ത്‌വാഷ്',d:'ആൽക്കഹോൾ ഇല്ലാത്ത മൗത്ത്‌വാഷ് കൊണ്ട് കുലുക്കുഴിയുക. ആൽക്കഹോൾ ഉള്ളവ വായ ഉണക്കും.',s:30,g:2},
+ {t:'ഒരു ഗ്ലാസ് വെള്ളം',d:'വായ നനവോടെ ഇരിക്കുന്നതാണ് വായ്‌നാറ്റം തടയാനുള്ള എളുപ്പവഴി. ഭക്ഷണത്തിന് ശേഷവും കുടിക്കുക.',s:30,g:2}
+);
+const PLAN=[
+ ['7:00','ഉണരുമ്പോൾ','1–2 ഗ്ലാസ് വെള്ളം, ബ്രഷ്, നാക്ക് വൃത്തിയാക്കൽ'],
+ ['8:00','പ്രഭാതഭക്ഷണം','ഇഡ്ഡലി / ദോശ / ഓട്സ് / പുട്ട്-കടല, ഒരു പഴം'],
+ ['11:00','ഇടനേരം','പഴം അല്ലെങ്കിൽ തൈര്, വെള്ളം'],
+ ['1:00','ഉച്ചഭക്ഷണം','ചോറ് / ചപ്പാത്തി, പരിപ്പ്, മീൻകറി അല്ലെങ്കിൽ മുട്ട, വേവിച്ച പച്ചക്കറി. ശേഷം വായ കുലുക്കുഴിയുക'],
+ ['4:30','വൈകുന്നേരം','മോര് / ഇളനീര്, ലഘു സ്നാക്ക്. ചായ വേണ്ട'],
+ ['8:00','രാത്രി','കഞ്ഞി / ചപ്പാത്തി, സൂപ്പ്, പച്ചക്കറി. കുറഞ്ഞ അളവിൽ'],
+ ['9:30','ഉറങ്ങുന്നതിന് മുൻപ്','വായ്‌നാറ്റം റൂട്ടീൻ, താടിയിൽ ചൂട്. ഇതിന് ശേഷം ഒന്നും കഴിക്കരുത്']
+];
+const QUOTES=['ഇന്ന് ഒരു തവണ കൂടി ശ്രദ്ധിച്ചാൽ, നാളെ ഒരു വേദന കുറയും.','റിലാക്സ് ചെയ്ത താടി, ശാന്തമായ മനസ്സ്.','പൂർണ്ണത വേണ്ട, പുരോഗതി മതി.','ഇന്നലെ മറന്നുപോയാലും കുഴപ്പമില്ല. ഇന്ന് വീണ്ടും തുടങ്ങാം.','എല്ലാ ദിവസവും ചെറിയ മാറ്റങ്ങൾ. അതാണ് വലിയ വിജയം.'];
 const HAB=[
  ['water','വെള്ളം 8 ഗ്ലാസ്','വായ ഉണങ്ങുന്നത് വായ്‌നാറ്റം കൂട്ടും'],
  ['caff','ചായ/കാപ്പി ഉച്ചയ്ക്ക് 2 മണിക്ക് ശേഷം വേണ്ട','കഫീൻ ഞെരിക്കൽ കൂട്ടാം'],
@@ -287,17 +354,25 @@ $('relaxed').onclick=()=>{today().c++;save();render();$('msg').textContent=tips[
 $('caught').onclick=()=>{today().k++;save();render();$('msg').textContent='ശ്രദ്ധിച്ചത് തന്നെ വലിയ കാര്യം. ഇപ്പോൾ പല്ല് അകറ്റി, നാക്ക് അണ്ണാക്കിൽ, 3 നീണ്ട ശ്വാസം.'};
 $('reset').onclick=()=>{delete st[key(new Date())];save();render();$('msg').textContent=''};
 
+$('plan').innerHTML=PLAN.map(p=>`<div class="slot"><b>${p[0]}</b><div>${p[1]}<small>${p[2]}</small></div></div>`).join('');
+{let q='';try{q=window.Android&&Android.todayQuote()}catch(e){}
+ if(!q){const d=new Date();q=QUOTES[(d.getFullYear()*400+Math.floor((d-new Date(d.getFullYear(),0,0))/864e5))%QUOTES.length]}
+ $('qt').textContent=q}
+
 /* exercise timers */
-$('ex').innerHTML=EX.map((x,i)=>`<div class="card"><h3>${x.t}</h3><p>${x.d}</p><button class="go" data-i="${i}">തുടങ്ങാം</button><span class="dur" id="du${i}">${x.s>=60?x.s/60+' മിനിറ്റ്':x.s+' സെക്കന്റ്'}</span></div>`).join('');
+const card=(x,i)=>`<div class="card"><h3>${x.t}</h3><p>${x.d}</p><button class="go" data-i="${i}">തുടങ്ങാം</button><span class="dur" id="du${i}">${x.s>=60?x.s/60+' മിനിറ്റ്':x.s+' സെക്കന്റ്'}</span></div>`;
+$('ex').innerHTML=EX.map((x,i)=>x.g?'':card(x,i)).join('');
+$('ex2').innerHTML=EX.map((x,i)=>x.g?card(x,i):'').join('');
 let run=null;
 const fmt=s=>Math.floor(s/60)+':'+pad(s%60);
 function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=660;g.gain.value=.15;o.start();o.stop(a.currentTime+.4)}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
-$('ex').addEventListener('click',e=>{
+const exClick=e=>{
  const b=e.target.closest('.go');if(!b)return;const i=+b.dataset.i;
  if(run){clearInterval(run.t);const ob=document.querySelector(`.go[data-i="${run.i}"]`);ob.classList.remove('run');ob.textContent='തുടങ്ങാം';$('du'+run.i).textContent=fmt(EX[run.i].s);if(run.i===i){run=null;return}}
  let left=EX[i].s;b.classList.add('run');b.textContent='നിർത്തുക';$('du'+i).textContent=fmt(left);
  run={i,t:setInterval(()=>{left--;$('du'+i).textContent=fmt(left);if(left<=0){clearInterval(run.t);run=null;b.classList.remove('run');b.textContent='വീണ്ടും';$('du'+i).textContent='കഴിഞ്ഞു ✓';beep()}},1000)};
-});
+};
+$('ex').addEventListener('click',exClick);$('ex2').addEventListener('click',exClick);
 
 /* in-page reminder */
 let rem=null,due=0;
@@ -315,15 +390,17 @@ if(window.Android){
   <label for="ns">മുതൽ</label><select id="ns">${hrs(Android.getStart())}</select>
   <label for="ne">വരെ</label><select id="ne">${hrs(Android.getEnd())}</select>
   <label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="nn" style="width:22px;height:22px"${Android.getNight()?' checked':''}> രാത്രി 10 മണിക്ക് ഉറക്ക റൂട്ടീൻ</label>
+  <label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="ntp" style="width:22px;height:22px"${Android.getTips()?' checked':''}> ചിന്തയും ഭക്ഷണ ടിപ്പും (8:30, 12:30, 7:30)</label>
   <button class="tbtn" id="nt">ടെസ്റ്റ് നോട്ടിഫിക്കേഷൻ</button><span id="nsv"></span>`;
  const saveN=()=>{const s=+$('ns').value,e=+$('ne').value;if(e<=s){$('nsv').textContent='"വരെ" സമയം "മുതൽ" സമയത്തിന് ശേഷമാകണം';return}
   Android.save(+$('niv').value,s,e,$('nn').checked);$('nsv').textContent='സേവ് ചെയ്തു ✓'};
  ['niv','ns','ne','nn'].forEach(id=>$(id).addEventListener('change',saveN));
  $('nt').onclick=()=>Android.test();
+ $('ntp').addEventListener('change',()=>{Android.saveTips($('ntp').checked);setTimeout(()=>window.refreshStatus&&refreshStatus(),200)});
  const sb=document.createElement('div');sb.id='nstat';sb.style.cssText='width:100%;background:rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;margin-top:6px';box.appendChild(sb);
  window.refreshStatus=()=>{const r=Android.status().split('|');
   if(r[0]==='NOTIF'){sb.innerHTML='⚠️ <b>നോട്ടിഫിക്കേഷൻ ഓഫ് ആണ്.</b> അതുകൊണ്ടാണ് റിമൈൻഡർ വരാത്തത്.<br><button class="tbtn" id="fixN" style="margin-top:8px">നോട്ടിഫിക്കേഷൻ ഓൺ ചെയ്യുക</button>';$('fixN').onclick=()=>Android.openNotif();return}
-  let h='✅ അടുത്ത താടി ചെക്ക്: <b>'+r[1]+'</b><br>🌙 ഉറക്ക റൂട്ടീൻ: <b>'+r[2]+'</b>';
+  let h='✅ അടുത്ത താടി ചെക്ക്: <b>'+r[1]+'</b><br>🌙 ഉറക്ക റൂട്ടീൻ: <b>'+r[2]+'</b><br>🍽️ അടുത്ത ടിപ്പ്: <b>'+(r[3]||'-')+'</b>';
   if(r[0]==='BATTERY')h+='<br>⚠️ ബാറ്ററി സേവർ റിമൈൻഡറുകൾ തടഞ്ഞേക്കാം.<br><button class="tbtn" id="fixB" style="margin-top:8px">ബാറ്ററി നിയന്ത്രണം ഒഴിവാക്കുക</button>';
   sb.innerHTML=h;const fb=$('fixB');if(fb)fb.onclick=()=>Android.openBattery()};
  refreshStatus();
